@@ -381,6 +381,10 @@
       },
       "description": "Anonymised borrower profile built on the borrower side. Direct identifiers, and the employer name (which can identify a person in a small market), are rejected by schema."
     },
+    "named_bidder_consent": {
+      "type": "boolean",
+      "description": "The borrower agreed that an institution bidding with its name (institution_disclosure named) receives their identity (request.identity_disclosed). Absent means false."
+    },
     "created_at": {
       "$ref": "../common.v1.json#/$defs/timestamp"
     }

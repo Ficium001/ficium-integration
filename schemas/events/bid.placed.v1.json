@@ -38,6 +38,14 @@
       ],
       "format": "uri"
     },
+    "institution_disclosure": {
+      "type": "string",
+      "enum": [
+        "named",
+        "anonymous"
+      ],
+      "description": "How the institution bid. Absent means named (contract <= 1.10). anonymous: the borrower is not told who bid until acceptance, so institution_name is the fixed label and there is no logo. named: the borrower sees who bid, and a borrower who consented (request.published named_bidder_consent) discloses their identity to this institution (request.identity_disclosed)."
+    },
     "status": {
       "type": "string",
       "enum": [
@@ -123,5 +131,29 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "institution_disclosure"
+        ],
+        "properties": {
+          "institution_disclosure": {
+            "const": "anonymous"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "institution_name": {
+            "const": "Anonymous institution"
+          },
+          "institution_logo_url": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
 }
