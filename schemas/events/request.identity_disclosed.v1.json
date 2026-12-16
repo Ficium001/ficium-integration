@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contract.ficium.net/schemas/events/request.identity_disclosed.v1.json",
+  "title": "A borrower's identity disclosed to one institution that bid with its name",
+  "description": "Sent by the borrower side only when the request has named_bidder_consent and this institution placed a bid with institution_disclosure named. One institution only (institution_id); the receiver must show it to no other institution. Before acceptance this is the only event that carries a person's identity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "anon_borrower_id",
+    "institution_id",
+    "bid_id",
+    "consent_ref",
+    "disclosed_identity",
+    "disclosed_at"
+  ],
+  "properties": {
+    "request_id": {
+      "$ref": "../common.v1.json#/$defs/uuid"
+    },
+    "anon_borrower_id": {
+      "$ref": "../common.v1.json#/$defs/uuid"
+    },
+    "institution_id": {
+      "$ref": "../common.v1.json#/$defs/uuid"
+    },
+    "bid_id": {
+      "$ref": "../common.v1.json#/$defs/uuid"
+    },
+    "consent_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "disclosed_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "full_name"
+      ],
+      "description": "Only fields the borrower consented to disclose. Unknown fields are rejected.",
+      "properties": {
+        "full_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "date_of_birth": {
+          "$ref": "../common.v1.json#/$defs/date"
+        },
+        "document_number": {
+          "type": "string",
+          "maxLength": 40
+        }
+      }
+    },
+    "disclosed_at": {
+      "$ref": "../common.v1.json#/$defs/timestamp"
+    }
+  }
+}

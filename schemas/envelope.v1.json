@@ -34,7 +34,8 @@
         "deal.documents_updated",
         "deal.progress_updated",
         "request.declined",
-        "request.window_closed"
+        "request.window_closed",
+        "request.identity_disclosed"
       ]
     },
     "version": {
@@ -389,6 +390,28 @@
           },
           "source": {
             "const": "institution"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "request.identity_disclosed"
+          },
+          "version": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "events/request.identity_disclosed.v1.json"
+          },
+          "source": {
+            "const": "borrower"
           }
         }
       }

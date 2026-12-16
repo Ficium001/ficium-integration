@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.11.0 — 2026-12-16
+
+Banks choose whether to bid with their name. The rule is reciprocal: a bank that hides its name sees an anonymous
+borrower; a bank that shows its name can see the borrower, but only if the borrower agreed.
+
+- `bid.placed` / `bid.updated`: optional `institution_disclosure` (`named` | `anonymous`; absent = `named`, today's
+  behaviour). An anonymous bid must carry `institution_name` "Anonymous institution" and no logo (schema-enforced).
+- `request.published`: optional `named_bidder_consent` (absent = false).
+- Event `request.identity_disclosed` (borrower → institution): the borrower's identity for ONE institution that placed a
+  named bid on a request whose borrower consented. Same fields as the acceptance call's `released_identity`.
+- New event type: receivers ship support before senders emit it.
+
 ## 1.10.0 — 2026-10-18
 
 The last direct links between the borrower app and the portal move into the contract.
