@@ -28,6 +28,9 @@
     },
     "created_at": "2026-10-01T09:00:00Z",
     "named_bidder_consent": false,
-    "client_name": "Sam Sample"
+    "client_details": {
+      "full_name": "Sam Sample",
+      "phone": "+230 5000 0000"
+    }
   }
 }

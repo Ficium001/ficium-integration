@@ -2,12 +2,13 @@
 
 ## 1.13.0 — 2026-12-22
 
-Client anonymity is a switch in Ficium's app admin site.
+Ficium's admins decide, per item, when institutions see who a client is.
 
-- `request.published`: optional `client_name`. Present only when anonymity is switched off and the borrower agreed
-  before posting. Absent means anonymous, today's behaviour. A name only: contact details and identity number still
-  travel only in `request.identity_disclosed` and the acceptance call.
-- Older receivers ignore the new field and keep showing an anonymous borrower.
+- `request.published`: optional `client_details` (`full_name`, `phone`, `email`, `address`, `date_of_birth`,
+  `document_number`): the items visible from posting, each agreed to by the borrower. Absent means anonymous,
+  today's behaviour. Older receivers ignore it.
+- `request.identity_disclosed`: `disclosed_identity` may be any subset, so `full_name` is no longer required.
+  **Receivers upgrade before an admin hides the name at this stage.**
 
 ## 1.12.0 — 2026-12-22
 

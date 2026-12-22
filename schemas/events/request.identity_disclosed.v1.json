@@ -35,10 +35,7 @@
     "disclosed_identity": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "full_name"
-      ],
-      "description": "Only fields the borrower consented to disclose. Unknown fields are rejected.",
+      "description": "Only fields the borrower agreed to disclose and Ficium allows at this stage (contract 1.13.0: any subset, full_name included or not). Unknown fields are rejected.",
       "properties": {
         "full_name": {
           "type": "string",
@@ -64,7 +61,8 @@
           "type": "string",
           "maxLength": 40
         }
-      }
+      },
+      "minProperties": 1
     },
     "disclosed_at": {
       "$ref": "../common.v1.json#/$defs/timestamp"
