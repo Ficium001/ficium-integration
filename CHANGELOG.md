@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.12.0 — 2026-12-22
+
+Chat messages people can read, and only the ones that fit the product.
+
+- `a.conditions_note`: the five conditions now read as sentences ("your salary must be paid into an account with us")
+  instead of codes (`salary_domiciliation`). `params` still carry the code. An enum param's wording is its `labels`.
+- `chat_body_matches` (Python) / `chatBodyMatches` (TypeScript): what a receiver calls to check a structured
+  `chat.message`. It also accepts the old wording, so **receivers upgrade first, then senders**.
+- Every template has `applies_to` (`borrow`, `save`, `invest`). `chat_templates(side, product_type)` /
+  `chatTemplates(side, productType)` return only the ones that fit, so a saver is no longer asked about early
+  repayment. New catalog `product-groups.v1.json` and `product_group()` / `productGroup()`.
+- No event or schema change.
+
 ## 1.11.0 — 2026-12-16
 
 Banks choose whether to bid with their name. The rule is reciprocal: a bank that hides its name sees an anonymous

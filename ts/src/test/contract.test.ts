@@ -82,3 +82,21 @@ test("chat catalog", () => {
     }
   }
 });
+
+for (const f of files("chat/match")) {
+  const c = load(join(fix, "chat/match", f));
+  test(`chat match ${f}`, () => {
+    assert.equal(fc.chatBodyMatches(c.template_code, c.params, c.sender_side, c.body), c.matches);
+  });
+}
+
+// ── what fits which product (1.12) ───────────────────────────────────────────
+test("a saver is not offered loan questions", () => {
+  const codes = (product: string) => fc.chatTemplates("borrower", product).map((t) => t.code).sort();
+  assert.equal(codes("mortgage").length, 8);
+  assert.deepEqual(codes("savings_plan"), ["q.conditions", "q.docs_required", "q.fees_breakdown", "q.rate_negotiable"]);
+  assert.deepEqual(codes("unit_trust"), ["q.conditions", "q.docs_required", "q.fees_breakdown"]);
+  assert.equal(codes("something_new").length, 8);
+  assert.equal(fc.productGroup("fixed_deposit"), "save");
+  assert.equal(fc.productGroup(null), null);
+});

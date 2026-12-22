@@ -1,0 +1,9 @@
+{
+  "sender_side": "institution",
+  "template_code": "a.conditions_note",
+  "params": {
+    "note": "salary_domiciliation"
+  },
+  "body": "Clarification on conditions: your salary must be paid into an account with us.",
+  "matches": true
+}
