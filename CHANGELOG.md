@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.14.0 — 2026-12-23
+
+Each institution sets how soon it contacts a borrower who accepted its offer.
+
+- `acceptance.response`: optional `institution.contact_within_business_days` (1 to 30, or null). Null or absent means
+  no time is promised, and the borrower app must not state one. Older receivers ignore it.
+
 ## 1.13.0 — 2026-12-22
 
 Ficium's admins decide, per item, when institutions see who a client is.
