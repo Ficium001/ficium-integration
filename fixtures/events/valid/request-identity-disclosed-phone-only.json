@@ -1,0 +1,20 @@
+{
+  "id": "evt_01J9FIXTURE0916",
+  "type": "request.identity_disclosed",
+  "version": 1,
+  "source": "borrower",
+  "occurred_at": "2026-12-16T09:00:00Z",
+  "aggregate_id": "00000000-0000-4000-8000-000000000001",
+  "sequence": 3,
+  "data": {
+    "request_id": "00000000-0000-4000-8000-000000000001",
+    "anon_borrower_id": "00000000-0000-4000-8000-000000000002",
+    "institution_id": "00000000-0000-4000-8000-000000000020",
+    "bid_id": "00000000-0000-4000-8000-000000000010",
+    "consent_ref": "disclose_0f3c2a",
+    "disclosed_identity": {
+      "phone": "+230 5000 0000"
+    },
+    "disclosed_at": "2026-12-16T09:00:00Z"
+  }
+}

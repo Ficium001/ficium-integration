@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contract.ficium.net/schemas/events/request.published.v1.json",
-  "title": "A borrower request, anonymised, published to institutions",
+  "title": "A borrower request, anonymous unless client_details is set, published to institutions",
   "type": "object",
   "required": [
     "request_id",
@@ -380,6 +380,39 @@
         ]
       },
       "description": "Anonymised borrower profile built on the borrower side. Direct identifiers, and the employer name (which can identify a person in a small market), are rejected by schema."
+    },
+    "client_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Identifying details Ficium lets institutions see from the moment a request is posted, each one agreed to by the borrower before posting (contract 1.13.0). Absent means anonymous. Every institution receives them.",
+      "properties": {
+        "full_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "date_of_birth": {
+          "$ref": "../common.v1.json#/$defs/date"
+        },
+        "document_number": {
+          "type": "string",
+          "maxLength": 40
+        }
+      }
     },
     "named_bidder_consent": {
       "type": "boolean",

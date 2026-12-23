@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.13.0 — 2026-12-22
+
+Ficium's admins decide, per item, when institutions see who a client is.
+
+- `request.published`: optional `client_details` (`full_name`, `phone`, `email`, `address`, `date_of_birth`,
+  `document_number`): the items visible from posting, each agreed to by the borrower. Absent means anonymous,
+  today's behaviour. Older receivers ignore it.
+- `request.identity_disclosed`: `disclosed_identity` may be any subset, so `full_name` is no longer required.
+  **Receivers upgrade before an admin hides the name at this stage.**
+
 ## 1.12.0 — 2026-12-22
 
 Chat messages people can read, and only the ones that fit the product.
