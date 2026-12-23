@@ -121,3 +121,36 @@ def test_chat_catalog_is_complete_and_renders():
     for t in fc.chat_templates():
         if not t["params_schema"]:  # every parameterless template renders to itself
             assert fc.render_chat_message(t["code"], {}, t["sender_side"])[0] == t["body_template"]
+
+
+@pytest.mark.parametrize("path", sorted((FIX / "chat/match").glob("*.json")), ids=lambda p: p.stem)
+def test_chat_body_matches(path):
+    case = _load(path)
+    assert fc.chat_body_matches(case["template_code"], case["params"], case["sender_side"], case["body"]) is case["matches"]
+
+
+# ── what fits which product (1.12) ───────────────────────────────────────────
+def test_no_reader_ever_sees_an_enum_code():
+    for t in fc.chat_templates():
+        for key, spec in t["params_schema"].items():
+            if spec["type"] == "enum":
+                assert set(spec["labels"]) == set(spec["values"]), t["code"]
+                for v in spec["values"]:
+                    assert "_" not in fc.render_chat_message(t["code"], {key: v}, t["sender_side"])[0]
+
+
+def test_every_product_type_is_in_one_group():
+    types = _load(ROOT / "schemas/common.v1.json")["$defs"]["product_type"]["enum"]
+    listed = [t for g in _load(ROOT / "schemas/catalogs/product-groups.v1.json")["groups"].values() for t in g]
+    assert sorted(listed) == sorted(types)
+    assert {fc.product_group(t) for t in types} == {"borrow", "save", "invest"}
+    assert fc.product_group("something_new") is None and fc.product_group(None) is None
+
+
+def test_a_saver_is_not_offered_loan_questions():
+    codes = lambda product: {t["code"] for t in fc.chat_templates("borrower", product)}
+    assert len(codes("mortgage")) == 8
+    assert codes("savings_plan") == {"q.docs_required", "q.rate_negotiable", "q.fees_breakdown", "q.conditions"}
+    assert codes("unit_trust") == {"q.docs_required", "q.fees_breakdown", "q.conditions"}
+    assert len(codes("something_new")) == 8  # unknown product: everything, never nothing
+    assert "a.early_rep_fee" not in {t["code"] for t in fc.chat_templates("institution", "fixed_deposit")}

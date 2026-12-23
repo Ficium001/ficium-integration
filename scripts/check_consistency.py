@@ -39,6 +39,15 @@ for t in types:
     if t not in valid:
         errors.append(f"type {t} has no valid fixture")
 
+# Every product type is in exactly one product group, and templates name only known groups.
+types_all = json.loads((ROOT / "schemas/common.v1.json").read_text())["$defs"]["product_type"]["enum"]
+groups = json.loads((ROOT / "schemas/catalogs/product-groups.v1.json").read_text())["groups"]
+if sorted(t for g in groups.values() for t in g) != sorted(types_all):
+    errors.append("catalogs/product-groups.v1.json must list every product_type of common.v1.json exactly once")
+for t in json.loads((ROOT / "schemas/catalogs/chat-templates.v1.json").read_text())["templates"]:
+    if not t.get("applies_to") or not set(t["applies_to"]) <= set(groups):
+        errors.append(f"chat template {t['code']}: applies_to must name one or more of {sorted(groups)}")
+
 if errors:
     print("\n".join(errors)); sys.exit(1)
 print(f"ok: version {pkg}, {len(types)} event types, {len(valid)} valid and {len(invalid_dirs)} invalid fixtures")

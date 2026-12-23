@@ -13,7 +13,7 @@ import addFormatsModule from "ajv-formats";
 const Ajv2020 = (Ajv2020Module as unknown as { default?: typeof Ajv2020Module }).default ?? Ajv2020Module;
 const addFormats = (addFormatsModule as unknown as { default?: typeof addFormatsModule }).default ?? addFormatsModule;
 
-export const VERSION = "1.11.0";
+export const VERSION = "1.12.0";
 export const SIGNATURE_HEADER = "Ficium-Signature";
 export const DEFAULT_TOLERANCE_SECONDS = 300;
 
@@ -104,6 +104,8 @@ export function verify(
 
 // ── chat templates (contract 1.9) ─────────────────────────────────────────────
 export type SenderSide = "borrower" | "institution";
+/** What a client does with a product: catalogs/product-groups.v1.json (contract 1.12). */
+export type ProductGroup = "borrow" | "save" | "invest";
 export interface ChatTemplate {
   code: string;
   sender_side: SenderSide;
@@ -112,6 +114,8 @@ export interface ChatTemplate {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   params_schema: Record<string, any>;
   sort_order: number;
+  /** Product groups this message makes sense for (contract 1.12). */
+  applies_to: ProductGroup[];
 }
 
 let catalog: Map<string, ChatTemplate> | null = null;
@@ -123,10 +127,25 @@ function chatCatalog(): Map<string, ChatTemplate> {
   return catalog;
 }
 
-/** The structured chat templates, optionally only those one side may send. */
-export function chatTemplates(senderSide?: SenderSide): ChatTemplate[] {
+let groups: Map<string, ProductGroup> | null = null;
+/** "borrow", "save" or "invest" for a product type of common.v1.json; null for a type this version doesn't know. */
+export function productGroup(productType: string | null | undefined): ProductGroup | null {
+  if (!groups) {
+    const doc = JSON.parse(readFileSync(join(schemaRoot, "catalogs", "product-groups.v1.json"), "utf8"));
+    groups = new Map(Object.entries(doc.groups as Record<ProductGroup, string[]>)
+      .flatMap(([group, types]) => types.map((t) => [t, group as ProductGroup] as const)));
+  }
+  return groups.get(productType ?? "") ?? null;
+}
+
+/**
+ * The structured chat templates, optionally only those one side may send and only those that make sense for
+ * a product type. A product type this version doesn't know gets every template.
+ */
+export function chatTemplates(senderSide?: SenderSide, productType?: string | null): ChatTemplate[] {
+  const group = productGroup(productType);
   return [...chatCatalog().values()]
-    .filter((t) => !senderSide || t.sender_side === senderSide)
+    .filter((t) => (!senderSide || t.sender_side === senderSide) && (!group || t.applies_to.includes(group)))
     .map((t) => ({ ...t }))
     .sort((a, b) => a.sender_side.localeCompare(b.sender_side) || a.sort_order - b.sort_order || a.code.localeCompare(b.code));
 }
@@ -152,11 +171,29 @@ function fmtDecimal(n: number): string {
 
 /**
  * Validate params against the template and render its body. Same algorithm as the Python
- * render_chat_message; both pass the shared fixtures in fixtures/chat/render. A receiver
- * re-renders a structured chat.message and rejects it if the body differs.
+ * render_chat_message; both pass the shared fixtures in fixtures/chat/render. A receiver checks a
+ * structured chat.message with chatBodyMatches. An enum param reads as its label; the returned
+ * params keep the code.
  */
 export function renderChatMessage(
   templateCode: string, params: Record<string, unknown> | null | undefined, senderSide: SenderSide,
+): { body: string; params: Record<string, unknown> } {
+  return render(templateCode, params, senderSide, false);
+}
+
+/**
+ * Is body what this structured message renders to? For receivers, instead of comparing themselves.
+ * Also accepts the wording used before 1.12 (an enum's code instead of its label), so a receiver can be
+ * upgraded before the sender. Throws ContractError if the message breaks the template's rules.
+ */
+export function chatBodyMatches(
+  templateCode: string, params: Record<string, unknown> | null | undefined, senderSide: SenderSide, body: unknown,
+): boolean {
+  return [false, true].some((codes) => render(templateCode, params, senderSide, codes).body === body);
+}
+
+function render(
+  templateCode: string, params: Record<string, unknown> | null | undefined, senderSide: SenderSide, enumCodes: boolean,
 ): { body: string; params: Record<string, unknown> } {
   const tpl = chatCatalog().get(templateCode);
   if (!tpl) throw new ContractError(`Unknown template: ${templateCode}`);
@@ -180,7 +217,7 @@ export function renderChatMessage(
         throw new ContractError(`'${key}' must be one of: ${values.join(", ")}.`);
       }
       cleaned[key] = value;
-      rendered[key] = value;
+      rendered[key] = enumCodes ? value : (spec.labels?.[value] ?? value);
     } else if (kind === "string_list" || kind === "label_amount_list") {
       const raw = Array.isArray(value) ? value : [value];
       const items = raw

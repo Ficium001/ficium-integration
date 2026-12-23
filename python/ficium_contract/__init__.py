@@ -18,7 +18,7 @@ from typing import Any, Iterable
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
-__version__ = "1.11.0"
+__version__ = "1.12.0"
 
 SIGNATURE_HEADER = "Ficium-Signature"
 DEFAULT_TOLERANCE_SECONDS = 300
@@ -120,9 +120,23 @@ def _chat_catalog() -> dict[str, dict]:
     return {t["code"]: t for t in doc["templates"]}
 
 
-def chat_templates(sender_side: str | None = None) -> list[dict]:
-    """The structured chat templates, optionally only those one side may send."""
-    rows = [dict(t) for t in _chat_catalog().values() if sender_side in (None, t["sender_side"])]
+@lru_cache(maxsize=1)
+def _product_groups() -> dict[str, str]:
+    doc = json.loads((_schema_root() / "catalogs" / "product-groups.v1.json").read_text())
+    return {t: group for group, types in doc["groups"].items() for t in types}
+
+
+def product_group(product_type: str | None) -> str | None:
+    """'borrow', 'save' or 'invest' for a product type of common.v1.json; None for a type this version doesn't know."""
+    return _product_groups().get(product_type or "")
+
+
+def chat_templates(sender_side: str | None = None, product_type: str | None = None) -> list[dict]:
+    """The structured chat templates, optionally only those one side may send and only those that make sense
+    for a product type. A product type this version doesn't know gets every template."""
+    group = product_group(product_type)
+    rows = [dict(t) for t in _chat_catalog().values()
+            if sender_side in (None, t["sender_side"]) and (group is None or group in t["applies_to"])]
     return sorted(rows, key=lambda t: (t["sender_side"], t["sort_order"], t["code"]))
 
 
@@ -148,9 +162,24 @@ def _fmt_decimal(n: float | int) -> str:
 def render_chat_message(template_code: str, params: dict | None, sender_side: str) -> tuple[str, dict]:
     """Validate params against the template and render its body. Returns (body, cleaned params).
 
-    Both sides render with this (or renderChatMessage in TypeScript); a receiver re-renders a structured
-    chat.message and rejects it if the body differs. Unknown params are dropped; every placeholder must be filled.
+    Both sides render with this (or renderChatMessage in TypeScript); a receiver checks a structured
+    chat.message with chat_body_matches. Unknown params are dropped; every placeholder must be filled.
+    An enum param reads as its label; the returned params keep the code.
     """
+    return _render(template_code, params, sender_side, enum_codes=False)
+
+
+def chat_body_matches(template_code: str, params: dict | None, sender_side: str, body: str) -> bool:
+    """Is body what this structured message renders to? For receivers, instead of comparing themselves.
+
+    Also accepts the wording used before 1.12 (an enum's code instead of its label), so a receiver can be
+    upgraded before the sender. Raises ContractError if the message breaks the template's rules.
+    """
+    return body in (_render(template_code, params, sender_side, enum_codes=False)[0],
+                    _render(template_code, params, sender_side, enum_codes=True)[0])
+
+
+def _render(template_code: str, params: dict | None, sender_side: str, *, enum_codes: bool) -> tuple[str, dict]:
     tpl = _chat_catalog().get(template_code)
     if tpl is None:
         raise ContractError(f"Unknown template: {template_code}")
@@ -175,7 +204,8 @@ def render_chat_message(template_code: str, params: dict | None, sender_side: st
         elif kind == "enum":
             if not isinstance(value, str) or value not in (spec.get("values") or []):
                 raise ContractError(f"'{key}' must be one of: {', '.join(spec.get('values') or [])}.")
-            cleaned[key] = rendered[key] = value
+            cleaned[key] = value
+            rendered[key] = value if enum_codes else (spec.get("labels") or {}).get(value, value)
         elif kind in ("string_list", "label_amount_list"):
             items = value if isinstance(value, list) else [value]
             items = [str(v).strip() for v in items if isinstance(v, (str, int, float)) and str(v).strip()]

@@ -1,0 +1,30 @@
+{
+  "catalog": "product-groups",
+  "version": 1,
+  "description": "What a client does with each product type in common.v1.json: borrow, save or invest. Every product type is in exactly one group.",
+  "groups": {
+    "borrow": [
+      "sme_loan",
+      "personal_loan",
+      "mortgage",
+      "credit_card",
+      "leasing",
+      "overdraft",
+      "business_loan"
+    ],
+    "save": [
+      "fixed_deposit",
+      "savings_account",
+      "savings_plan",
+      "business_account"
+    ],
+    "invest": [
+      "investment_account",
+      "equities",
+      "unit_trust",
+      "government_bonds",
+      "offshore_investment",
+      "mixed_portfolio"
+    ]
+  }
+}

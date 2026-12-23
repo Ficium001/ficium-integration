@@ -1,0 +1,7 @@
+{
+  "sender_side": "borrower",
+  "template_code": "q.insurance",
+  "params": {},
+  "body": "Is insurance required? Call me on 5250 0000",
+  "matches": false
+}
