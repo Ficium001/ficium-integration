@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contract.ficium.net/schemas/events/acceptance.client_update.v1.json",
+  "title": "What the borrower says after accepting an offer",
+  "description": "Phase 2: only for the bid the borrower accepted. aggregate_id is the request_id. withdrawn: the borrower changed their mind before the institution answered. not_signed: they did not sign. After either, the request is open again. money_*: did the money arrive, as the borrower says; amount is what they received.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bid_id",
+    "request_id",
+    "outcome",
+    "reported_at"
+  ],
+  "properties": {
+    "bid_id": {
+      "$ref": "../common.v1.json#/$defs/uuid"
+    },
+    "request_id": {
+      "$ref": "../common.v1.json#/$defs/uuid"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "withdrawn",
+        "not_signed",
+        "money_arrived",
+        "money_not_yet",
+        "money_different"
+      ]
+    },
+    "amount": {
+      "$ref": "../common.v1.json#/$defs/amount"
+    },
+    "reported_at": {
+      "$ref": "../common.v1.json#/$defs/timestamp"
+    }
+  },
+  "if": {
+    "properties": {
+      "outcome": {
+        "const": "money_different"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "amount"
+    ]
+  },
+  "else": {
+    "properties": {
+      "amount": false
+    }
+  }
+}

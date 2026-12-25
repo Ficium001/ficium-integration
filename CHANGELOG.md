@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.15.0 — 2026-12-25
+
+After a borrower accepts, the institution says yes or no by a date, and both sides know what happens next.
+
+- `acceptance.response`: `pipeline_id` can be null, for an institution that doesn't run its deals on Ficium. Before,
+  its acceptances failed validation and were rolled back. Optional `answer_due_at`.
+- Event `acceptance.answered` (institution → borrower): `confirmed`, or `declined` with one of five reasons. Never free text.
+- Event `acceptance.client_update` (borrower → institution): the borrower changed their mind, did not sign, or says
+  whether the money arrived.
+- `request.published` phase 1: optional `income_basis` (`told`, `payslip_provided`, `checked`) and `dsr_example_rate`.
+  `income_verified` means the income was checked, as documented. It was filled from the identity check.
+- **Order: the borrower app upgrades before the institution app sends a null `pipeline_id` or `acceptance.answered`;
+  the institution app upgrades before the borrower app sends `acceptance.client_update`.**
+
 ## 1.14.0 — 2026-12-23
 
 Each institution sets how soon it contacts a borrower who accepted its offer.

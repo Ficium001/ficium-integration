@@ -35,7 +35,9 @@
         "deal.progress_updated",
         "request.declined",
         "request.window_closed",
-        "request.identity_disclosed"
+        "request.identity_disclosed",
+        "acceptance.answered",
+        "acceptance.client_update"
       ]
     },
     "version": {
@@ -409,6 +411,50 @@
         "properties": {
           "data": {
             "$ref": "events/request.identity_disclosed.v1.json"
+          },
+          "source": {
+            "const": "borrower"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "acceptance.answered"
+          },
+          "version": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "events/acceptance.answered.v1.json"
+          },
+          "source": {
+            "const": "institution"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "acceptance.client_update"
+          },
+          "version": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "events/acceptance.client_update.v1.json"
           },
           "source": {
             "const": "borrower"

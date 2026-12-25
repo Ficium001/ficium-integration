@@ -1,0 +1,16 @@
+{
+  "id": "evt_01J9FIXTURE1504",
+  "type": "acceptance.client_update",
+  "version": 1,
+  "source": "borrower",
+  "occurred_at": "2027-01-08T11:20:00Z",
+  "aggregate_id": "00000000-0000-4000-8000-000000000001",
+  "sequence": 2,
+  "data": {
+    "bid_id": "00000000-0000-4000-8000-000000000010",
+    "request_id": "00000000-0000-4000-8000-000000000001",
+    "outcome": "money_different",
+    "amount": 280000,
+    "reported_at": "2027-01-19T05:00:00Z"
+  }
+}

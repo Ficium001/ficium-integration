@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contract.ficium.net/schemas/events/acceptance.answered.v1.json",
+  "title": "An institution answered an accepted offer: it goes ahead, or it can't",
+  "description": "Phase 2: only for the bid the borrower accepted. aggregate_id is the bid_id. confirmed: the borrower's other offers close. declined: the request is open again, its other offers can still be accepted until their own dates, and the institution no longer sees who the borrower is.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bid_id",
+    "request_id",
+    "answer",
+    "answered_at"
+  ],
+  "properties": {
+    "bid_id": {
+      "$ref": "../common.v1.json#/$defs/uuid"
+    },
+    "request_id": {
+      "$ref": "../common.v1.json#/$defs/uuid"
+    },
+    "answer": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "declined"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "repayments_too_high",
+        "information_unconfirmed",
+        "repayment_history",
+        "client_unreachable",
+        "other"
+      ],
+      "description": "Shown to the borrower in words. Only with declined, and then required."
+    },
+    "answered_at": {
+      "$ref": "../common.v1.json#/$defs/timestamp"
+    }
+  },
+  "if": {
+    "properties": {
+      "answer": {
+        "const": "declined"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "reason"
+    ]
+  },
+  "else": {
+    "properties": {
+      "reason": false
+    }
+  }
+}

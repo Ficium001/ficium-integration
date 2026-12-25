@@ -18,7 +18,26 @@
       "$ref": "../common.v1.json#/$defs/uuid"
     },
     "pipeline_id": {
-      "$ref": "../common.v1.json#/$defs/uuid"
+      "description": "The deal opened for this acceptance. Null: this institution does not run its deals on Ficium; it still answers (acceptance.answered).",
+      "oneOf": [
+        {
+          "$ref": "../common.v1.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "answer_due_at": {
+      "description": "When the institution must have said yes or no (acceptance.answered). Absent or null: the institution gives no answer through Ficium, and the borrower app must not state a date.",
+      "oneOf": [
+        {
+          "$ref": "../common.v1.json#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "institution": {
       "type": "object",
