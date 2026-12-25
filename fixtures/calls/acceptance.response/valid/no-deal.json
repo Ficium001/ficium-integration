@@ -1,0 +1,17 @@
+{
+  "bid_id": "00000000-0000-4000-8000-000000000010",
+  "request_id": "00000000-0000-4000-8000-000000000001",
+  "pipeline_id": null,
+  "institution": {
+    "institution_id": "00000000-0000-4000-8000-000000000020",
+    "name": "MCB",
+    "contact_email": null,
+    "contact_phone": null
+  },
+  "deal": {
+    "amount": 3000000,
+    "rate": 0.0425,
+    "term_months": 240
+  },
+  "answer_due_at": "2027-01-11T13:00:00Z"
+}

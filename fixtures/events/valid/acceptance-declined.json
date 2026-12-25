@@ -1,0 +1,16 @@
+{
+  "id": "evt_01J9FIXTURE1502",
+  "type": "acceptance.answered",
+  "version": 1,
+  "source": "institution",
+  "occurred_at": "2027-01-08T11:20:00Z",
+  "aggregate_id": "00000000-0000-4000-8000-000000000010",
+  "sequence": 2,
+  "data": {
+    "bid_id": "00000000-0000-4000-8000-000000000010",
+    "request_id": "00000000-0000-4000-8000-000000000001",
+    "answer": "declined",
+    "reason": "repayments_too_high",
+    "answered_at": "2027-01-08T11:20:00Z"
+  }
+}

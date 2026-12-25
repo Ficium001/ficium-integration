@@ -161,7 +161,17 @@
           "minimum": 0
         },
         "income_verified": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Someone checked the income. Not the identity: that is kyc_verified."
+        },
+        "income_basis": {
+          "type": "string",
+          "enum": [
+            "told",
+            "payslip_provided",
+            "checked"
+          ],
+          "description": "told: the borrower said so. payslip_provided: and added a payslip nobody has checked. checked: the income was checked. Absent: not said."
         },
         "dsr_current_pct": {
           "type": [
@@ -177,7 +187,11 @@
             "number",
             "boolean",
             "null"
-          ]
+          ],
+          "description": "Repayments with this request, as a percentage of income. Counts interest when dsr_example_rate is there; without it, amount divided by term."
+        },
+        "dsr_example_rate": {
+          "$ref": "../common.v1.json#/$defs/rate"
         },
         "net_worth_band": {
           "type": [
