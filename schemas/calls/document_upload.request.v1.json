@@ -56,6 +56,10 @@
         }
       ],
       "description": "The document's own date as the borrower side knows it. Required when source is vault."
+    },
+    "correction": {
+      "type": "boolean",
+      "description": "true: this file takes the place of one the institution has received and not yet verified. Sent only while Ficium has unlocked that document, after the borrower reported a genuine mistake. The file it replaces stays in the institution's history. Absent or false: refused once a file was received, as before. A verified document is never replaced this way."
     }
   },
   "allOf": [
