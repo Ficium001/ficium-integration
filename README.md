@@ -2,7 +2,7 @@
 
 The only interface between the Ficium borrower app and the Ficium institution app. Both apps import this package, validate every event they send or receive against it, and sign and verify with the same code.
 
-Design and migration plan: *Ficium integration contract v1* (Claude Doc).
+How the two apps use it: [ficium](https://github.com/Ficium001/ficium/blob/main/docs/ARCHITECTURE.md) and [ficium-portal-api](https://github.com/Ficium001/ficium-portal-api/blob/main/ARCHITECTURE.md). What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## What's here
 
@@ -30,11 +30,14 @@ Design and migration plan: *Ficium integration contract v1* (Claude Doc).
 
 ## Use
 
-Python:
+Each app keeps the built package in its own `vendor/` folder, so a build needs no access to this repository, and the version is fixed by its checksum. `vendor/README.md` in each app says how to move to a new version.
 
-```bash
-pip install "ficium-contract @ git+https://github.com/Ficium001/ficium-integration@v1.0.0"
-```
+| App | Package |
+| --- | --- |
+| ficium (TypeScript) | `vendor/ficium-contract-<version>.tgz` |
+| ficium-portal-api (Python) | `vendor/ficium_contract-<version>-py3-none-any.whl` |
+
+Python:
 
 ```python
 import ficium_contract as fc
@@ -44,10 +47,6 @@ fc.verify(header, raw_body, [current_key, previous_key])
 ```
 
 TypeScript:
-
-```bash
-npm install github:Ficium001/ficium-integration#v1.0.0
-```
 
 ```ts
 import { validateEvent, sign, verify } from "@ficium/contract";
