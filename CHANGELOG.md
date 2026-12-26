@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.16.0 — 2026-12-26
+
+A borrower who sent the wrong document can put it right, once Ficium has agreed it was a genuine mistake.
+
+- `document_upload.request`: optional `correction`. When true, the file may take the place of one the institution has
+  received and not yet verified. Absent or false means today's behaviour: a received document refuses a second file.
+- **Order: the institution app upgrades before the borrower app sends it.** An older receiver refuses the whole call.
+
 ## 1.15.0 — 2026-12-25
 
 After a borrower accepts, the institution says yes or no by a date, and both sides know what happens next.
