@@ -167,7 +167,17 @@
         },
         "gross_monthly_income": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "In the home currency, also when the borrower is paid in another."
+        },
+        "income_currency": {
+          "$ref": "../common.v1.json#/$defs/currency",
+          "description": "Currency the borrower is paid in. Absent: not said. When it is not the loan's, repayments move with the exchange rate."
+        },
+        "income_amount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Monthly income in income_currency. Only when that is not the home currency; gross_monthly_income is the same income at the day's rate."
         },
         "income_verified": {
           "type": "boolean",

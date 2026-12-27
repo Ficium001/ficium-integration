@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.17.0 — 2026-12-27
+
+A borrower paid in another currency can borrow in it, and the institution sees which currency the pay is in.
+
+- `request.published` phase 1: optional `income_currency`, and `income_amount` when it is not the home currency.
+  `gross_monthly_income` stays in the home currency, so everything worked out from it is unchanged.
+- Older receivers ignore both. The institution app upgrades first, or the institution doesn't see them.
+
 ## 1.16.0 — 2026-12-27
 
 A borrower can ask in a currency other than their market's, e.g. a deposit in USD in Mauritius.
