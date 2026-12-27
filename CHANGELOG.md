@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.16.0 — 2026-12-27
+
+A borrower can ask in a currency other than their market's, e.g. a deposit in USD in Mauritius.
+
+- `request.published`: optional `home_currency` and `home_rate` (value of one unit of `currency` in `home_currency`
+  on the day of posting). `amount` stays in `currency`. Limits and income are in the home currency, so a receiver
+  compares `amount * home_rate` with them. Absent means the request is in the home currency, today's behaviour.
+- **Order: the institution app upgrades before the borrower app sends a request in another currency.**
+
 ## 1.15.0 — 2026-12-25
 
 After a borrower accepts, the institution says yes or no by a date, and both sides know what happens next.
