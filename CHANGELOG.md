@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.18.0 — 2026-12-27
+
+Each institution sets its own net worth ranges. The borrower app no longer decides where they start.
+
+- `request.published` phase 1: optional `net_worth`, a figure in the home currency. The receiver places it in the
+  institution's own ranges and keeps the figure to itself. No screen, rule result, webhook or API may carry it.
+- `net_worth_band` stays valid for requests already sent. New ones carry `net_worth` instead.
+- **Order: the institution app upgrades first.** An older one ignores `net_worth`, so its banks see no net worth.
+
 ## 1.17.0 — 2026-12-27
 
 A borrower paid in another currency can borrow in it, and the institution sees which currency the pay is in.

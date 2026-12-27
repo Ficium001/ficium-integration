@@ -212,13 +212,18 @@
         "dsr_example_rate": {
           "$ref": "../common.v1.json#/$defs/rate"
         },
+        "net_worth": {
+          "type": "number",
+          "description": "What the borrower owns less what they owe, in the home currency. For the receiver to place in the institution's own ranges: never show, log or forward the figure. An institution reads the range only."
+        },
         "net_worth_band": {
           "type": [
             "string",
             "number",
             "boolean",
             "null"
-          ]
+          ],
+          "description": "Replaced by net_worth in 1.18.0: a range cut the same for every institution."
         },
         "has_existing_loans": {
           "type": [
