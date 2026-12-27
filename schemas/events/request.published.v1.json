@@ -28,6 +28,15 @@
     "currency": {
       "$ref": "../common.v1.json#/$defs/currency"
     },
+    "home_currency": {
+      "$ref": "../common.v1.json#/$defs/currency",
+      "description": "Currency of the borrower's market, which limits and income are in. Absent: same as currency."
+    },
+    "home_rate": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Value of one unit of currency in home_currency on the day of posting, e.g. 46.2 for USD in MUR. A guide for limits, never an exchange offer."
+    },
     "term_months": {
       "oneOf": [
         {
