@@ -28,6 +28,10 @@
     "currency": {
       "$ref": "../common.v1.json#/$defs/currency"
     },
+    "country": {
+      "$ref": "../common.v1.json#/$defs/country",
+      "description": "Country the product is wanted in, which is not always where the borrower lives. Only institutions of this country may receive the request. Absent: worked out from home_currency, and refused when several countries use it."
+    },
     "home_currency": {
       "$ref": "../common.v1.json#/$defs/currency",
       "description": "Currency of the borrower's market, which limits and income are in. Absent: same as currency."
