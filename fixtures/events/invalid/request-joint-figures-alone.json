@@ -1,0 +1,43 @@
+{
+  "description": "combined figures need the people they combine",
+  "envelope": {
+    "id": "evt_01J9FIXTURE0001",
+    "type": "request.published",
+    "version": 1,
+    "source": "borrower",
+    "occurred_at": "2026-10-01T09:14:03Z",
+    "aggregate_id": "00000000-0000-4000-8000-000000000001",
+    "sequence": 1,
+    "data": {
+      "request_id": "00000000-0000-4000-8000-000000000001",
+      "anon_borrower_id": "00000000-0000-4000-8000-000000000002",
+      "product_type": "mortgage",
+      "amount": 6000000,
+      "currency": "MUR",
+      "term_months": 240,
+      "max_rate": null,
+      "decision_deadline": "2026-10-15T00:00:00Z",
+      "allocation_mode": null,
+      "allocations": [],
+      "phase1": {
+        "kyc_verified": true,
+        "age": 36,
+        "gross_monthly_income": 85000,
+        "income_basis": "told",
+        "existing_monthly_repayment": 12000,
+        "dsr_current_pct": 14.1,
+        "dsr_post_pct": 58.0,
+        "dsr_example_rate": 0.065,
+        "net_worth": 2500000
+      },
+      "created_at": "2026-10-01T09:00:00Z",
+      "joint": {
+        "gross_monthly_income": 150000,
+        "existing_monthly_repayment": 12000,
+        "dsr_current_pct": 8.0,
+        "dsr_post_pct": 32.9,
+        "net_worth": 3100000
+      }
+    }
+  }
+}

@@ -423,6 +423,159 @@
       },
       "description": "Anonymised borrower profile built on the borrower side. Direct identifiers, and the employer name (which can identify a person in a small market), are rejected by schema."
     },
+    "co_applicants": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "description": "The people who ask together with the borrower, each of whom agreed to it (contract 1.20.0). Absent: one person asks. A request is not sent while someone has still to agree. phase1 stays the borrower's own.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "profile"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "co_applicant",
+              "guarantor"
+            ]
+          },
+          "liability_type": {
+            "type": "string",
+            "enum": [
+              "joint_and_several",
+              "several",
+              "guarantor"
+            ]
+          },
+          "profile": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kyc_verified"
+            ],
+            "description": "Anonymous, like phase1. Anything else is rejected, so no name or contact detail can be sent.",
+            "properties": {
+              "kyc_verified": {
+                "type": "boolean"
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 18,
+                "maximum": 120
+              },
+              "employment_status": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              "employment_type": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              "years_employed": {
+                "type": "number",
+                "minimum": 0
+              },
+              "gross_monthly_income": {
+                "type": "number",
+                "minimum": 0,
+                "description": "In the home currency, also when the borrower is paid in another."
+              },
+              "income_currency": {
+                "$ref": "../common.v1.json#/$defs/currency",
+                "description": "Currency the borrower is paid in. Absent: not said. When it is not the loan's, repayments move with the exchange rate."
+              },
+              "income_amount": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Monthly income in income_currency. Only when that is not the home currency; gross_monthly_income is the same income at the day's rate."
+              },
+              "income_basis": {
+                "type": "string",
+                "enum": [
+                  "told",
+                  "payslip_provided",
+                  "checked"
+                ],
+                "description": "told: the borrower said so. payslip_provided: and added a payslip nobody has checked. checked: the income was checked. Absent: not said."
+              },
+              "has_existing_loans": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "existing_monthly_repayment": {
+                "type": "number",
+                "minimum": 0
+              },
+              "existing_loan_balance": {
+                "type": "number",
+                "minimum": 0
+              },
+              "loan_breakdown": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "risk_tier": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "joint": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "The borrower and the co-applicants together, guarantors left out, worked out as in phase1 (contract 1.20.0). A loan that two of them declared counts twice. Absent when nobody but a guarantor joined.",
+      "properties": {
+        "gross_monthly_income": {
+          "type": "number",
+          "minimum": 0
+        },
+        "existing_monthly_repayment": {
+          "type": "number",
+          "minimum": 0
+        },
+        "existing_loan_balance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dsr_current_pct": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dsr_post_pct": {
+          "type": "number",
+          "minimum": 0
+        },
+        "net_worth": {
+          "type": "number",
+          "description": "What the borrower owns less what they owe, in the home currency. For the receiver to place in the institution's own ranges: never show, log or forward the figure. An institution reads the range only."
+        }
+      }
+    },
     "client_details": {
       "type": "object",
       "additionalProperties": false,
@@ -463,5 +616,10 @@
     "created_at": {
       "$ref": "../common.v1.json#/$defs/timestamp"
     }
+  },
+  "dependentRequired": {
+    "joint": [
+      "co_applicants"
+    ]
   }
 }

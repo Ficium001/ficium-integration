@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.20.0 — 2026-12-28
+
+Two people can ask together, and the institution knows it. A joint request looked like one person's, on one income.
+
+- `request.published`: optional `co_applicants` (role, liability, an anonymous profile), and `joint`, the figures of the
+  borrower and the co-applicants together. `phase1` stays the borrower's own. A joint request is sent only once
+  everyone on it has agreed.
+- `joint.net_worth` is handled like `phase1.net_worth`: placed in the institution's own ranges, never shown.
+- `acceptance.request`: optional `co_applicants`, the details each of them agreed to give the institution whose offer
+  is accepted. Unknown fields are refused, as for the borrower.
+- **Order: the institution app upgrades first.** An older one ignores `co_applicants` in a request, and refuses an
+  acceptance that has it.
+
 ## 1.19.0 — 2026-12-28
 
 A request says which country it is for. It was guessed from the currency, so where several countries share one (the
