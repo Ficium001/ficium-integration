@@ -59,6 +59,32 @@
           "maxLength": 40
         }
       }
+    },
+    "co_applicants": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "description": "The others on a joint request, in the order of request.published. Each agreed, when they joined, that the institution whose offer is accepted gets these details (contract 1.20.0).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "released_identity"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "co_applicant",
+              "guarantor"
+            ]
+          },
+          "released_identity": {
+            "$ref": "#/properties/released_identity"
+          }
+        }
+      }
     }
   }
 }
