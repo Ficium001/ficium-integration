@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.19.0 — 2026-12-28
+
+A request says which country it is for. It was guessed from the currency, so where several countries share one (the
+CFA franc, the euro) it could be filed under the wrong country.
+
+- `request.published`: optional `country` (ISO 3166-1 alpha-2): where the product is wanted, which is not always where
+  the borrower lives. Senders deliver the request only to institutions of that country.
+- Absent: the receiver works it out from the home currency as before, and must refuse when more than one country uses it.
+- **Order: the institution app upgrades first.** An older one ignores `country` and goes on guessing.
+
 ## 1.18.0 — 2026-12-27
 
 Each institution sets its own net worth ranges. The borrower app no longer decides where they start.
