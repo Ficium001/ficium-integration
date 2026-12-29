@@ -613,6 +613,16 @@
       "type": "boolean",
       "description": "The borrower agreed that an institution bidding with its name (institution_disclosure named) receives their identity (request.identity_disclosed). Absent means false."
     },
+    "excluded_institutions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common.v1.json#/$defs/uuid"
+      },
+      "description": "Institutions the borrower does not want to see the request. The receiver never lists it to them, tells them of it or takes an offer from them, and tells nobody that they were left out. Always the full list: one that is no longer in it may see the request from then on. Absent: every institution may."
+    },
     "created_at": {
       "$ref": "../common.v1.json#/$defs/timestamp"
     }
