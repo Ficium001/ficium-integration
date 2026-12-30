@@ -1,0 +1,33 @@
+{
+  "description": "only the institution side says which institutions there are",
+  "envelope": {
+    "id": "evt_01J9FIXTURE0621",
+    "type": "market.institutions",
+    "version": 1,
+    "source": "borrower",
+    "occurred_at": "2026-12-29T09:00:00Z",
+    "aggregate_id": "institutions",
+    "sequence": 1,
+    "data": {
+      "institutions": [
+        {
+          "institution_id": "00000000-0000-4000-8000-0000000000a1",
+          "name": "Harbour Bank",
+          "country": "MU",
+          "product_types": [
+            "personal_loan",
+            "mortgage"
+          ]
+        },
+        {
+          "institution_id": "00000000-0000-4000-8000-0000000000a2",
+          "name": "Reef Finance",
+          "country": "MU",
+          "product_types": [
+            "leasing"
+          ]
+        }
+      ]
+    }
+  }
+}

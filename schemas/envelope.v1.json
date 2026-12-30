@@ -31,6 +31,7 @@
         "bid.withdrawn",
         "pipeline.stage_advanced",
         "market.intelligence",
+        "market.institutions",
         "deal.documents_updated",
         "deal.progress_updated",
         "request.declined",
@@ -255,6 +256,28 @@
         "properties": {
           "data": {
             "$ref": "events/market.intelligence.v1.json"
+          },
+          "source": {
+            "const": "institution"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "market.institutions"
+          },
+          "version": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "events/market.institutions.v1.json"
           },
           "source": {
             "const": "institution"

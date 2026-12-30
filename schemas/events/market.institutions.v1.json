@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contract.ficium.net/schemas/events/market.institutions.v1.json",
+  "title": "Institutions that take requests",
+  "description": "The institutions of the sender that can receive requests now, so that a borrower can choose who sees theirs. Full state: the receiver replaces what it holds from this sender. Says that an institution is on Ficium, never whether it bid, or bid without its name.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "institutions"
+  ],
+  "properties": {
+    "institutions": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "institution_id",
+          "name",
+          "country",
+          "product_types"
+        ],
+        "properties": {
+          "institution_id": {
+            "$ref": "../common.v1.json#/$defs/uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "country": {
+            "$ref": "../common.v1.json#/$defs/country"
+          },
+          "product_types": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "../common.v1.json#/$defs/product_type"
+            }
+          }
+        }
+      }
+    }
+  }
+}

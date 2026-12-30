@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.21.0 — 2026-12-29
+
+A borrower can choose which institutions see a request: their employer's, or one they already bank with, can be left out.
+
+- `request.published`: optional `excluded_institutions`. The receiver enforces it everywhere (lists, alerts, automatic
+  offers, APIs) and tells nobody. Always the full list; the borrower can let one in later, never take one out.
+- Event `market.institutions` (institution → borrower): the institutions that take requests, by country and product.
+  Full state for that sender.
+- A sender that delivers to one institution's own API sends it nothing when it is left out, and never the list.
+- **Order: the borrower app upgrades before the institution app sends `market.institutions`; the institution app
+  upgrades before a borrower may leave anyone out. An older one ignores the list and shows the request to everybody.**
+
 ## 1.20.0 — 2026-12-28
 
 Two people can ask together, and the institution knows it. A joint request looked like one person's, on one income.
